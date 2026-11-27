@@ -1,0 +1,26 @@
+[
+  {
+    "name": "OpenFilm",
+    "url": "https://github.com/openfilm/openfilm",
+    "license": "MIT",
+    "integration": "external/manual; not bundled"
+  },
+  {
+    "name": "MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "license": "MIT",
+    "integration": "external/manual; not bundled"
+  },
+  {
+    "name": "Pixelle-Video",
+    "url": "https://github.com/ATH-MaaS/Pixelle-Video",
+    "license": "Apache-2.0",
+    "integration": "external/manual; not bundled"
+  },
+  {
+    "name": "Cinema DNA",
+    "url": "https://github.com/dacnay816y62-hub/cinema-dna-21x9x3",
+    "license": "verify upstream before reuse",
+    "integration": "external/manual; not bundled"
+  }
+]

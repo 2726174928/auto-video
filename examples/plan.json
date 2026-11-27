@@ -1,0 +1,19 @@
+{
+  "product": "demo",
+  "name": "version-1",
+  "workspace": "../work/demo",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "source_audio": "discard_all",
+  "subtitles": false,
+  "cards": false,
+  "voice": {"name": "zh-CN-XiaoyiNeural", "rate": "-3%", "pitch": "-2Hz"},
+  "sections": [{
+    "text": "Review the actual footage, then replace this narration.",
+    "pause": 0.3,
+    "shots": [{"id": "shot-001", "source": "../input/shot.mp4", "in": 0.5, "available": 35, "hdr": false, "reason": "Human-reviewed continuous action"}]
+  }],
+  "music": "../input/licensed-music.wav",
+  "music_source": "Replace with source and license"
+}
