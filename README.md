@@ -39,7 +39,13 @@ The renderer fits footage to actual speech duration rather than slowing speech. 
 
 Outputs include narrated MP4, silent picture MP4, `openfilm/film.html`, quality JSON, shot and cut contact sheets. Preview and final export differ in resolution, HDR handling and audio mastering; they are not pixel-identical.
 
-## Configuration
+## Incremental review and technical tools
+
+`auto-video library --root input` builds a JSON/CSV catalog, reuses explicit review records and invalidates old tags when source size or modification time changes. Query with `--tag reading`, `--material demo` or `--pending`. See [review schema and workflow](docs/material-library.md). It does not automatically understand footage.
+
+`auto-video ffmpeg` connects a separately installed FFmpeg skill for accurate cuts, muting, loudness, HDR and delivery checks. See [installation and examples](docs/integrations.md#optional-ffmpeg-technical-tools).
+
+## Configuration variables
 
 Install FFmpeg separately. Override tools with `AUTO_VIDEO_FFMPEG` and `AUTO_VIDEO_FFPROBE`; optional variables are `AUTO_VIDEO_WORKSPACE` and `AUTO_VIDEO_FONT`. See `.env.example`; `.env` is not automatically loaded. No binaries, model weights, media, credentials or fonts are bundled.
 

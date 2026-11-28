@@ -11,11 +11,14 @@ from .plan import load_plan
 
 def main():
     parser=argparse.ArgumentParser(prog="auto-video")
-    parser.add_argument("command",choices=["doctor","inspect","rough","render","batch","validate","engines"])
-    args,rest=parser.parse_known_args()
-    if args.command in ("rough","inspect","render"):
+    parser.add_argument("command",choices=["doctor","inspect","rough","render","batch","validate","engines","library","ffmpeg"])
+    # Let each subcommand own its flags, including --help.
+    args,rest=parser.parse_known_args(sys.argv[1:2])
+    rest.extend(sys.argv[2:])
+    if args.command in ("rough","inspect","render","library","ffmpeg"):
         sys.argv=["auto-video "+args.command,*rest]
-        return importlib.import_module("auto_video."+args.command).main()
+        module = "ffmpeg_skill" if args.command == "ffmpeg" else args.command
+        return importlib.import_module("auto_video."+module).main()
     if args.command=="doctor":
         for name in ("ffmpeg","ffprobe"):
             binary=tool(name)

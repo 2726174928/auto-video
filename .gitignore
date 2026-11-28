@@ -16,6 +16,7 @@ models/
 verification/
 engines/
 tools/
+ffmpeg-skill/
 *.log
 *.mp4
 *.mov

@@ -30,7 +30,13 @@ python -m venv .venv
 
 可设置 `AUTO_VIDEO_FFMPEG`、`AUTO_VIDEO_FFPROBE` 指向程序；不自动读取 `.env`。`--preview full` 生成兼容预览，默认复用缓存。历史工程不会默认覆盖，计划变化请使用新版本。
 
-## 目录
+## 增量审片与技术工具
+
+- `auto-video library --root input`：导出 JSON/CSV 素材库，按文件大小和修改时间复用审片记录，源文件变化后使旧标签失效。
+- `auto-video library --material demo --tag reading`：检索已有人工审片记录；`--pending` 查看待审或变更素材。记录格式见 [素材库文档](docs/material-library.md)。不会自动识别画面或生成标签。
+- `auto-video ffmpeg probe input/example.mp4`：调用独立安装的 FFmpeg skill，支持精确裁切、静音、响度、HDR 与交付检查。需要配置 `AUTO_VIDEO_FFMPEG_SKILL`，见 [安装方式](docs/integrations.md#optional-ffmpeg-technical-tools)。
+
+## 项目目录
 
 - `auto_video/`：可安装命令行、素材检查、粗剪和已审渲染。
 - `examples/`：不含客户信息的计划模板。
@@ -40,4 +46,4 @@ python -m venv .venv
 
 原工作区客户素材、成片、缓存、模型和安装包均不公开；上游源码未整体复制。项目采用 MIT 许可证，外部软件与媒体使用各自许可证。
 
-已在 Windows 新建虚拟环境完成安装、3 项单元测试、合成粗剪/完整解码/素材检查，以及离线 30.5 秒已审计划渲染。合成测试不代表真实语音自然度或剪辑创意获得验收。其他平台由 CI 配置验证，不预先宣称已通过。
+已在 Windows 虚拟环境验证安装、单元测试、合成粗剪/完整解码/素材检查，以及离线 30.5 秒已审计划渲染。合成测试不代表真实语音自然度或剪辑创意获得验收。其他平台由 CI 配置验证，不预先宣称已通过。

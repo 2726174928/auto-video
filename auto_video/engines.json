@@ -1,5 +1,12 @@
 [
   {
+    "name": "ffmpeg-skill",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "license": "MIT",
+    "tested_commit": "b9087dce5cfc134689abaab89d0cb6f55e2a668d",
+    "integration": "optional auto-video ffmpeg bridge; install separately"
+  },
+  {
     "name": "OpenFilm",
     "url": "https://github.com/openfilm/openfilm",
     "license": "MIT",
