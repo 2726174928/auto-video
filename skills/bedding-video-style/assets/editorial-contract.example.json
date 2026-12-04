@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {
+      "id": "detail",
+      "text": "示例：让观众看清纹样",
+      "start": 1.0,
+      "end": 2.5,
+      "supporting_sources": ["detail-shot"],
+      "min_continuous_seconds": 1.5,
+      "cover_full_phrase": true
+    }
+  ],
+  "cuts": [
+    {
+      "from": "detail-shot",
+      "to": "rest-shot",
+      "intent": "montage",
+      "reason": "示例：从纹样观察转入使用体验；据实际镜头改写"
+    },
+    {
+      "from": "rest-shot",
+      "to": "rest-close",
+      "intent": "continuous",
+      "reason": "示例：同一贴枕状态换机位；仍须核实手位等残留差异",
+      "match_fields": ["pillow_orientation", "head_contact", "eye_state"],
+      "outgoing": {"pillow_orientation": "horizontal", "head_contact": "on_pillow", "eye_state": "closed"},
+      "incoming": {"pillow_orientation": "horizontal", "head_contact": "on_pillow", "eye_state": "closed"}
+    }
+  ]
+}

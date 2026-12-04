@@ -1,0 +1,15 @@
+{
+  "target_media": null,
+  "target_sha256": null,
+  "gates": [
+    {"id": "G0", "name": "项目约束", "status": "待验", "reviewer": null, "evidence": []},
+    {"id": "G1", "name": "产品真实性", "status": "待验", "reviewer": null, "evidence": []},
+    {"id": "G2", "name": "信息表达", "status": "待验", "reviewer": null, "evidence": []},
+    {"id": "G3", "name": "真实视听", "status": "待验", "reviewer": null, "reviewer_type": null, "continuous_av": false, "evidence": []},
+    {"id": "G4", "name": "文件交付", "status": "待验", "reviewer": null, "evidence": []}
+  ],
+  "issues": [],
+  "measurements": {},
+  "model_reviews": [],
+  "release_status": "not_approved"
+}

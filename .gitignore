@@ -15,7 +15,10 @@ cache/
 models/
 verification/
 engines/
-tools/
+/tools/*
+!/tools/__init__.py
+!/tools/doubao_review_standards.py
+!/tools/check_repository.py
 ffmpeg-skill/
 *.log
 *.mp4
@@ -24,3 +27,9 @@ ffmpeg-skill/
 *.mp3
 *.wav
 *.zip
+*.key
+*.pem
+*.dpapi
+*credentials*.json
+*secret*.json
+node_modules/

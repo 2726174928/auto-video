@@ -57,6 +57,23 @@ Install FFmpeg separately. Override tools with `AUTO_VIDEO_FFMPEG` and `AUTO_VID
 
 Copy [skills/footage-feed-video](skills/footage-feed-video) into a compatible SKILL.md environment. The skill guides visual review, plan creation and validation, using the installed CLI. It does not itself provide a vision model.
 
+For bedding footage, copy [skills/bedding-video-style](skills/bedding-video-style) and invoke `$bedding-video-style`. It includes narration-first planning, action continuity, editorial refinement, review templates and offline helpers. Defaults describe this user's bedding workflow; current task instructions take precedence. No private media or credentials are bundled.
+
+### Refining an existing cut
+
+[Editorial refinement](skills/bedding-video-style/references/editorial-refinement.md) checks that the evidence shot lasts through the complete phrase and that object/contact states match across intended continuity cuts. Motion scores alone cannot certify either condition. Use the included contract and pending review templates, then inspect actual output frames before recording conclusions.
+
+The additional `pipeline` package is separate from the existing `auto_video` plan format and CLI. Run it from this checkout after installing the project; the original `auto-video` command is unchanged. `auto-video-qc` is an alias for `python -m pipeline`.
+
+```sh
+python -m pipeline.editorial work/version work/version/final.mp4
+python -m pipeline qc work/version work/version/final.mp4 --speech work/version/speech.json --ranges work/version/ranges.json --resolutions work/version/resolutions.json
+```
+
+These commands require a populated pipeline `plan.json` and explicit version-bound evidence. See [contract and evidence schema](docs/editorial-refinement.md) and [delivery checks](docs/unified-qc.md). They do not automatically infer texture, continuity or human listening approval. Changed video, plan or evidence invalidates the previous review. Deterministic failures block delivery; explained risks and human continuous audiovisual review remain separate.
+
+`pipeline prepare` and `pipeline revise-audio` reuse unchanged assets and preserve edited projects. Cloud review via `python -m pipeline.review` is optional, runs only on explicit invocation, and requires an existing authorized Ark CLI configuration. Its review standards are checkout resources; installed wheels alone do not include these documents.
+
 ## Tests
 
 ```sh

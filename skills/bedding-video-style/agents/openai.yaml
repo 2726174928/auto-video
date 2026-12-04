@@ -1,0 +1,4 @@
+interface:
+  display_name: "床品生活感短视频"
+  short_description: "复用抖音参考风格，制作和精修床品实拍，核对声音、动作及版本证据"
+  default_prompt: "使用 $bedding-video-style，根据我的素材、文案或已有成片，完成生活感剪辑、精修与可追溯复核。"
