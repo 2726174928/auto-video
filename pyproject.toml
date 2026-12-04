@@ -9,16 +9,17 @@ description = "Reusable local footage review, rough cuts and narration-driven ve
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = ["Pillow>=10,<13", "edge-tts>=7,<8"]
+dependencies = ["Pillow>=10,<13", "edge-tts>=7,<8", "numpy>=1.26,<3"]
 
 [project.optional-dependencies]
 asr = ["faster-whisper>=1,<2"]
 
 [project.scripts]
 auto-video = "auto_video.cli:main"
+auto-video-qc = "pipeline.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["auto_video*"]
+include = ["auto_video*", "pipeline*"]
 
 [tool.setuptools.package-data]
 auto_video = ["engines.json"]

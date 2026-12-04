@@ -1,5 +1,9 @@
 # auto-video
 
+新增[床品视频技能](skills/bedding-video-style/SKILL.md)，调用名`$bedding-video-style`。包括声音先行、动作接续、[成片精修](skills/bedding-video-style/references/editorial-refinement.md)、剪辑契约和待填写复核模板。整包可复制到技能目录；不含私人视频、声音或凭证。
+
+仓库新增独立的`pipeline`准备与质检模块，原有`auto-video`命令及`auto_video`计划格式保持不变。安装后可用`python -m pipeline`或`auto-video-qc`；不要混用两种计划字段。详见[精修工程说明](docs/editorial-refinement.md)和[统一质检](docs/unified-qc.md)。技术检查通过不代表人类连续视听验收通过。
+
 可复用的本地视频编排工具：素材检查 → 人工审片 → 编写剪辑计划 → 配音 → 竖屏导出 → 技术验收与 OpenFilm 可编辑工程。
 
 ## 安装与使用

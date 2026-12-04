@@ -1,0 +1,30 @@
+{
+  "duration_seconds": null,
+  "shots": [],
+  "voice_events": [],
+  "audio_tracks": [],
+  "semantic_units": [],
+  "editing_policy": {"cut_anchor": "meaningful_phrase_speech_onset", "gap_owner": "previous_shot", "shot_count_limit": null, "avoid_inside_word": true, "rhythm": "actual_speech_rate_stress_and_pauses", "note": "按完整词组起声切镜，镜数不受短句数限制，证据与动作覆盖对应口播"},
+  "shot_fields": {
+    "id": "本片唯一镜号",
+    "source": "相对项目的input文件路径",
+    "source_in": "源起点秒",
+    "source_out": "源终点秒",
+    "at": "成片起点秒",
+    "end": "成片终点秒",
+    "speed": "正数倍率；与动作快慢分开，变速另记区间",
+    "scale": "实际景别",
+    "angle": "实际机位",
+    "purpose": "新增信息与连接理由",
+    "action_stage": "起势/接触/回落/结果",
+    "source_motion": "主体动作与相机运动分别写；数字运动单独标注；记录检查范围",
+    "landing": "动作结束状态、视线/产品信息落点，以及承接下一镜的动作/构图/声音节点",
+    "voice_anchor": "完整词组、实际发声起点、帧号、时间来源与误差；避开词中，不用上一句结束时间",
+    "action_entry": "入镜时已经发生的动作；前三帧变化证据",
+    "motion_review": "前1/4 MAD、帧率/尺度/算法、首尾低动帧和相邻双空候选；低于4的回查结论",
+    "crop": "有目的的裁切参数，数字运动与真实机位分开",
+    "color": "当前产品颜色依据、固定参数及LUT哈希",
+    "evidence": "实际查看源区间、关键帧PTS和未检查部分"
+  },
+  "script_output_columns": ["镜号/成片时间", "素材编号/源入出点", "台词/声音节点", "景别", "机位", "运动", "速度", "落地"]
+}

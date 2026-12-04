@@ -1,0 +1,19 @@
+{
+  "project_name": null,
+  "objective": null,
+  "copy": null,
+  "copy_locked": true,
+  "target_duration_seconds": null,
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "original_audio": "discarded",
+  "subtitles": false,
+  "cards": false,
+  "same_source_once": true,
+  "tts": {"provider": "doubao-speech", "resource_id": "seed-tts-2.0", "speaker": "ICL_uranus_zh_female_chengshuwenrou_tob", "speech_rate": 0, "authorization": "use_current_user_authorization"},
+  "music": {"library_preference": "Pixabay", "direction": "轻柔、服务语义转折的旋律", "selected_file": null, "source_page": null, "license_evidence": null},
+  "references": {"visual_primary": "339954", "voice_direction": "119195", "original_reference_media_available": false},
+  "user_overrides": [],
+  "current_feedback": [],
+  "editable_project": {"renderer": null, "path": null, "native_gui_verified": false},
+  "note": "这是同一用户床品项目的可修改默认值，不是所有视频任务的硬限制；不在本文件保存凭证。"
+}

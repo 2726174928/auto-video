@@ -1,0 +1,10 @@
+{
+  "video_sha256": "",
+  "plan_sha256": "",
+  "contract_sha256": "",
+  "items": {
+    "claim-detail": {"status": "pending", "reviewer": "", "observation": "", "evidence": []},
+    "cut-detail-shot-rest-shot": {"status": "pending", "reviewer": "", "observation": "", "evidence": []},
+    "cut-rest-shot-rest-close": {"status": "pending", "reviewer": "", "observation": "", "evidence": []}
+  }
+}

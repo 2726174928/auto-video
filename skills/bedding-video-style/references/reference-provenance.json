@@ -1,0 +1,70 @@
+{
+  "basis_date": "2026-12-01",
+  "scope": "Identity and provenance only; bundled summaries are not original media or new human review.",
+  "references": [
+    {
+      "id": "339954",
+      "filename": "抖音20261129-339954.mp4",
+      "sha256": "6be5aca1437b3aea81e29ef2d2a184d5f5022bc6faa6a8dd754a5969392f53ba",
+      "duration_seconds": 21.081995,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "040282",
+      "filename": "抖音20261129-040282.mp4",
+      "sha256": "5ccd53e3fcf4d2584808d980c792a040dcacc66385bb31dfe264d94a10d960a8",
+      "duration_seconds": 19.828005,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "585830",
+      "filename": "抖音20261129-585830.mp4",
+      "sha256": "6334ab02255611bff30f1a5fda4a27002cc0e2857e55456a2bde60fffff8f3cd",
+      "duration_seconds": 19.038912,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "659850",
+      "filename": "抖音20261129-659850.mp4",
+      "sha256": "243bc5adf25c535b59aed78ce12ec0ff28334fa5917b002ee70f13db28ebc009",
+      "duration_seconds": 20.152993,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "390410",
+      "filename": "抖音20261129-390410.mp4",
+      "sha256": "1a76aec347cc760b200751395d28ba7ad56d581266468ce12d0cb87c6c8c0fae",
+      "duration_seconds": 22.591565,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "368538",
+      "filename": "抖音20261129-368538.mp4",
+      "sha256": "42f5d55465da470241654a1e744c3cff476dc7128db4c85cc814e77ef42e959a",
+      "duration_seconds": 36.731995,
+      "original_media_bundled": false,
+      "original_research": "全时段抽帧及代表切点连续帧，非完整听审",
+      "baseline_recheck": "每片8个代表帧，源SHA256匹配原研究；非当前执行者已查看"
+    },
+    {
+      "id": "119195",
+      "filename": "抖音2026121-119195.mp4",
+      "sha256": "54e6e1ba908d5a445555ba315b719c355dd173f07681cfe4aab4e32ed744e8fa",
+      "duration_seconds": 30.392993,
+      "original_media_bundled": false,
+      "original_research": "用户认可音色，豆包对实际独立音轨与旧配音作比较并转写首句",
+      "voice_id": "unknown",
+      "human_endorsement": "这个音色不错"
+    }
+  ]
+}
