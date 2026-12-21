@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "frame_mode": "onset_floor",
+  "audio_sha256": "replace-with-approved-mix-hash",
+  "duration": 6,
+  "method": "演示数据。按当前批准声音逐词组定位后填写",
+  "phrases": [
+    {"text": "铺开看看", "start": 0.12, "end": 1.35},
+    {"text": "光一过", "start": 1.68, "end": 2.56},
+    {"text": "花纹就出来了", "start": 2.92, "end": 4.02},
+    {"text": "靠一会儿", "start": 4.36, "end": 5.48}
+  ]
+}

@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+from importlib.util import find_spec
 import json
 import math
 import os
@@ -76,6 +77,7 @@ def doctor(root):
         "project": str(root),
         "python": sys.version.split()[0],
         "tools": {name: shutil.which(name) for name in ("ffmpeg", "ffprobe", "arkcli", "node", "openfilm")},
+        "python_packages": {"numpy": find_spec("numpy") is not None, "Pillow": find_spec("PIL") is not None},
         "planning_files": {name: (root / name).is_file() for name in ("brief.json", "storyboard.json", "acceptance.json")},
         "credential_environment_present": {name: bool(os.environ.get(name)) for name in ("ARK_API_KEY", "DOUBAO_TTS_API_KEY")},
         "credential_note": "Only presence is checked. An absent variable does not exclude a configured secure store.",
@@ -109,6 +111,8 @@ def validate_plan(root, brief, plan):
         shot_ids.add(ident)
         source = within(root, shot.get("source", ""))
         identity = digest(source)
+        if shot.get("source_sha256") and identity != shot["source_sha256"]:
+            raise ValueError("Source changed after selection")
         if brief.get("same_source_once", True) and identity in identities:
             raise ValueError("The same source content is used more than once")
         identities.add(identity)
@@ -126,17 +130,38 @@ def validate_plan(root, brief, plan):
     return sources
 
 
-def packet(root, stage, media):
-    brief, plan = read_json(root / "brief.json"), read_json(root / "storyboard.json")
+def packet(root, stage, media, plan_file="storyboard.json"):
+    brief, plan = read_json(root / "brief.json"), read_json(within(root, plan_file))
     reject_secrets(brief)
     reject_secrets(plan)
     sources = validate_plan(root, brief, plan)
     files = [within(root, ref) for ref in media]
+    if plan.get("inputs"):
+        if brief.get("locked_audio_sha256") != plan.get("audio_sha256"):
+            raise ValueError("Plan does not use the current audio lock")
+        if stage == "post" and plan.get("encoding_sha256"):
+            proof = within(root, Path(plan_file).parent / "encoding.json")
+            if digest(proof) != plan["encoding_sha256"]:
+                raise ValueError("Encoding check changed after export")
+            encoded = read_json(proof)
+            if (encoded.get("passed") is not True or encoded.get("sha256") != {
+                    "mix": plan["video_sha256"], "reference": plan["audio_sha256"]}):
+                raise ValueError("Encoding proof belongs to another export")
+        if stage == "pre" and not any(digest(f) == plan.get("audio_sha256") for f in files):
+            raise ValueError("Pre-review needs the exact approved mix")
+        if stage == "post" and not (plan.get("video_sha256") and plan.get("actual_audio_sha256")):
+            raise ValueError("Post-review requires a completed render plan")
+        for name, expected in plan["inputs"].items():
+            if digest(within(root, name)) != expected:
+                raise ValueError("Render metadata changed after export")
     if stage == "post":
         video = {".mp4", ".mov", ".webm", ".mkv"}
         audio = {".wav", ".mp3", ".m4a", ".flac", ".ogg"}
         if not any(p.suffix.lower() in video for p in files) or not any(p.suffix.lower() in audio for p in files):
             raise ValueError("Post-review needs the actual video and a separate audio file")
+        for key, types in (("video_sha256", video), ("actual_audio_sha256", audio)):
+            if plan.get(key) and not any(p.suffix.lower() in types and digest(p) == plan[key] for p in files):
+                raise ValueError("Post-review attachment differs from this render")
     sections, standards = [], []
     for name in ("style-baseline.md", "review-standard.md"):
         path = SKILL / "references" / name
@@ -176,12 +201,13 @@ def main():
     parser.add_argument("--project", required=True, type=Path)
     parser.add_argument("--stage", choices=("pre", "post"))
     parser.add_argument("--media", action="append", default=[])
+    parser.add_argument("--plan", default="storyboard.json", help="Project-relative plan for a review packet")
     args = parser.parse_args()
     root = args.project.expanduser().resolve()
     if args.action == "packet" and args.stage is None:
         parser.error("packet requires --stage")
     try:
-        result = init(root) if args.action == "init" else doctor(root) if args.action == "doctor" else packet(root, args.stage, args.media)
+        result = init(root) if args.action == "init" else doctor(root) if args.action == "doctor" else packet(root, args.stage, args.media, args.plan)
     except (ValueError, OSError, TypeError, KeyError) as exc:
         print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False))
         return 1

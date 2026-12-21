@@ -8,6 +8,21 @@ from .io import read_json, write_json
 def main():
     ap = argparse.ArgumentParser(prog="auto-video")
     sub = ap.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("scout")
+    s.add_argument("folder", type=Path)
+    s.add_argument("destination", type=Path)
+    s = sub.add_parser("arrange")
+    for field in ("spec", "speech", "audio"):
+        s.add_argument(field, type=Path)
+    s.add_argument("--output", type=Path, required=True)
+    s = sub.add_parser("rhythm")
+    s.add_argument("plan", type=Path)
+    s.add_argument("video", type=Path)
+    for field in ("music", "voice", "output"):
+        s.add_argument("--"+field, type=Path)
+    s = sub.add_parser("cutproof")
+    s.add_argument("project", type=Path)
+    s.add_argument("video", type=Path)
     for name in ("validate", "timeline", "metrics"):
         s = sub.add_parser(name); s.add_argument("plan", type=Path)
         s.add_argument("--output", type=Path)
@@ -27,7 +42,24 @@ def main():
     s.add_argument("--master", type=Path)
     s = sub.add_parser("approve-copy"); s.add_argument("video", type=Path); s.add_argument("approval", type=Path); s.add_argument("destination", type=Path)
     a = ap.parse_args()
-    if a.command == "validate":
+    if a.command in ("arrange", "rhythm") and a.output and a.output.exists():
+        ap.error("Use a new output path to preserve existing evidence")
+    if a.command == "scout":
+        from .scout import scout
+        result = scout(a.folder, a.destination)
+    elif a.command == "cutproof":
+        from .cutproof import collect
+        result = collect(a.project, a.video)
+        if result["black_freeze_alerts"]:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            raise SystemExit(2)
+    elif a.command == "arrange":
+        from .arrange import arrange
+        result = arrange(a.spec, a.speech, a.audio)
+    elif a.command == "rhythm":
+        from .rhythm import audit
+        result = audit(a.plan, a.video, a.music, a.voice)
+    elif a.command == "validate":
         from .timeline import validate_plan
         result = validate_plan(read_json(a.plan), a.plan.parent, not a.metadata_only)
     elif a.command == "timeline":
@@ -70,4 +102,8 @@ def main():
         write_json(a.output, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if a.command == "qc" and not result['technical_delivery_ready']:
+        raise SystemExit(2)
+    if a.command == "arrange" and not result["choices"]:
+        raise SystemExit(2)
+    if a.command == "scout" and result["failures"]:
         raise SystemExit(2)

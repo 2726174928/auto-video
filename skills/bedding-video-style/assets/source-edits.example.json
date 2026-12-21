@@ -1,0 +1,18 @@
+{
+  "source_sha256": "replace-with-original-mono-wav-sha256",
+  "edits": {
+    "lead": 0.12,
+    "duration": 6,
+    "protected": [[0.01, 0.05]],
+    "trims": [
+      {"quiet_window": [1.3, 1.76], "remove": [1.41, 1.57], "reason": "压缩已核实的句间空白，保留两侧气口"}
+    ],
+    "insertions": [{"source_seconds": 2.75, "extra_seconds": 0.08}]
+  },
+  "source_phrases": [
+    {"text": "铺开看看", "start": 0, "end": 1.23, "verification": "estimated"},
+    {"text": "光一过", "start": 1.72, "end": 2.6, "verification": "estimated"},
+    {"text": "花纹就出来了", "start": 2.88, "end": 3.98, "verification": "estimated"},
+    {"text": "靠一会儿", "start": 4.32, "end": 5.44, "verification": "estimated"}
+  ]
+}

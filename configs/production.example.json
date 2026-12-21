@@ -1,0 +1,55 @@
+{
+  "project": "output/product/cut-v1",
+  "product": "本次商品",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "text": "请逐字替换成已确认文案，保留原有换行。\n",
+  "speaker": "replace-with-approved-speaker",
+  "speech_rate": 0,
+  "new_synthesis": false,
+  "voice_raw": "output/product/brief/试听01/work/voice-placed.wav",
+  "voice_trim_head": 0,
+  "pause_edits": [],
+  "voice_sentences": [
+    {
+      "text": "请逐字替换成已确认文案，保留原有换行。",
+      "start": 0.12,
+      "end": 4.8
+    }
+  ],
+  "music": {
+    "source": "input/music/licensed.mp3",
+    "in": 0,
+    "title": "按本次实际曲名填写",
+    "author": "按来源填写",
+    "page": "https://pixabay.com/music/"
+  },
+  "music_target_lufs": -25,
+  "music_fade_in_seconds": 0.2,
+  "music_fade_out_seconds": 1.5,
+  "music_tail_silence_seconds": 0,
+  "evidence_font": "input/fonts/chinese.ttf",
+  "approved_audio": {
+    "source": "output/product/brief/试听01/mix.mp3",
+    "sha256": "replace-with-approved-mix-sha256",
+    "voice_stem": "output/product/brief/试听01/纯配音.wav",
+    "music_stem": "output/product/brief/试听01/work/music-shaped.wav",
+    "approval": "记录本次声音确认依据"
+  },
+  "editorial_contract": {
+    "path": "剪辑约束.json",
+    "sha256": "replace-with-contract-sha256"
+  },
+  "arrangement": {
+    "spec": "output/product/cut-v1/候选区间.json",
+    "speech": "output/product/cut-v1/声音节点.json",
+    "approval_project": "output/product/brief",
+    "spec_sha256": "replace-with-candidates-sha256",
+    "speech_sha256": "replace-with-speech-sha256",
+    "selected_keys": [
+      "replace-with-selected-candidate-keys"
+    ],
+    "reason": "说明本轮选择如何兼顾动作、信息与声音。"
+  }
+}

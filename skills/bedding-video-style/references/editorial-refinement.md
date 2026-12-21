@@ -35,13 +35,13 @@
 以下工具属于仓库，可选使用；只有本技能的电脑无需为阅读流程安装整个仓库。使用当前项目Python环境，在仓库根目录执行：
 
 ```text
-python -m pipeline.editorial <project> <final.mp4>
+python -m pipeline cutproof <project> <final.mp4>
 python -m pipeline qc <project> <final.mp4> --speech <speech.json> --ranges <ranges.json> --resolutions <resolutions.json>
 ```
 
 准备配置中的`editorial_contract`含项目相对`path`与文件`sha256`，`pipeline prepare`将其写入`plan.json`并检查声明。自动证据窗口计算基于`plan.json`的`duration`及`shots[].id/at/end`；普通随包`storyboard.json`采用`duration_seconds`，使用其他编辑器时做明确字段映射，不直接混用。
 
-`pipeline.editorial`生成切点图与索引，不自动填写已审结论。`pipeline qc`读取本版`剪辑复核.json`，检查哈希和记录完整性；这是证据身份检查，不是自动识别姿态或纹理。详情见仓库`docs/editorial-refinement.md`及`docs/unified-qc.md`。没有仓库工具时按上面的数据与观察原则用现有编辑器/FFmpeg完成，并说明哪些自动检查未执行。
+`pipeline.editorial`可单独生成切点图与索引。新节奏工程一次运行 cutproof，生成逐镜帧、切点图、五槽脚本和渲染身份。已有证据时保留原版，另建目录。`pipeline qc`读取本版`剪辑复核.json`，检查哈希和记录完整性；这是证据身份检查，不是自动识别姿态或纹理。详情见仓库`docs/editorial-refinement.md`及`docs/unified-qc.md`。没有仓库工具时按上面的数据与观察原则用现有编辑器/FFmpeg完成，并说明哪些自动检查未执行。
 
 ## 复用边界
 

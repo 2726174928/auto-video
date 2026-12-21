@@ -59,6 +59,8 @@ Copy [skills/footage-feed-video](skills/footage-feed-video) into a compatible SK
 
 For bedding footage, copy [skills/bedding-video-style](skills/bedding-video-style) and invoke `$bedding-video-style`. It includes narration-first planning, action continuity, editorial refinement, review templates and offline helpers. Defaults describe this user's bedding workflow; current task instructions take precedence. No private media or credentials are bundled.
 
+The bedding workflow maps protected phrases through pause edits, verifies narration and music stems against the lossless mix and the encoded audition, and checks the exported audio against the approved mix. Use the [bedding workflow](docs/rhythm-workflow.md) for source scanning, phrase-aligned cuts and local quality checks.
+
 ### Refining an existing cut
 
 [Editorial refinement](skills/bedding-video-style/references/editorial-refinement.md) checks that the evidence shot lasts through the complete phrase and that object/contact states match across intended continuity cuts. Motion scores alone cannot certify either condition. Use the included contract and pending review templates, then inspect actual output frames before recording conclusions.

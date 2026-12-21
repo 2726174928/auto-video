@@ -40,10 +40,17 @@ def _submit(project, stage, routing_file, timing):
     out=project/'豆包审查'/(stage+'_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:6])
     out.mkdir(parents=True)
     prompt=standard_prompt(project,out)
+    stage_text = ('本次仅做前审。附件是拟用选段采样和混音，尚未输出成片。' if stage == 'pre'
+                  else '本次是实际成片后审。附件为最终 MP4 及从它提取的独立混音 WAV。先报告文件实际可读性，不能从下方文案反推已听到声音。')
+    prompt = stage_text + '\n' + prompt
     prompt+='\n本版为用户指定或已批准文案，只审查已提交内容，不自拟改稿。以当前计划及附件为准，不沿用旧版结论。先逐附件说明可读范围，能读取音轨时必须转写开头完整两句作为声音证据；否则声音自然度留待验。前审只有裁切后的源图与本版混音，不能伪称完整看过成片。后审是实际MP4和从其提取的独立WAV。每项体验与事实以当前审查上下文为准，不把旧版具体表述写成本版事实。不能通过原脚本或ASR同音错字断言发音正确/错误。按六部分标准输出中文报告，明确可核实问题与待验项。\n'
     summary={k:plan.get(k) for k in ['name','duration','width','height','fps','original_text','voice_events']}
-    summary['shots']=[{k:s.get(k) for k in ['id','at','end','in','source_out','speed','crop','shot_scale','camera_angle','purpose','freeze_tail_seconds','freeze_source_time']} for s in plan['shots']]
+    summary['shots']=[{k:s.get(k) for k in ['id','at','end','in','source_out','speed','crop','shot_scale','camera_angle','purpose','source_motion','landing','freeze_tail_seconds','freeze_source_time']} for s in plan['shots']]
+    if plan.get('rhythm'):
+        summary['rhythm'] = {k: plan['rhythm'][k] for k in ('intent','contrast','selection_reason')}
+        prompt += '\n区分创作意图与实际效果。定位首个抓人变化、最强的产品证据、转折与收束。指出连续重复或声音平铺的时间、可见可听的依据和最小改法。看不清或听不到请保留待验。\n'
     prompt+=json.dumps(summary,ensure_ascii=False,separators=(',',':'))
+    prompt+='\n'+stage_text
     if stage=='pre':
         manifest=project/'preparation-manifest.json'
         if manifest.is_file():

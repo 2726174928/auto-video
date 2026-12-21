@@ -10,6 +10,12 @@
   ],
   "issues": [],
   "measurements": {},
+  "sound_sync": {
+    "locked_audio_sha256": null, "mix_check_sha256": null,
+    "phrase_manifest_sha256": null, "encoding_check_sha256": null,
+    "voice_and_music_review": "待验", "action_and_phrase_windows": [],
+    "opening_transition_ending": [], "unverified_ranges": []
+  },
   "model_reviews": [],
   "release_status": "not_approved"
 }

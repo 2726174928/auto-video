@@ -123,4 +123,4 @@ def mux(master, audio, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     run([executable("ffmpeg"), "-n", "-v", "error", "-i", master, "-i", audio,
          "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-         "-af", "apad", "-t", duration, "-movflags", "+faststart", output])
+         "-b:a", "192k", "-af", "apad", "-t", duration, "-movflags", "+faststart", output])

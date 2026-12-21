@@ -42,6 +42,8 @@ python -m venv .venv
 
 ## 项目目录
 
+床品项目可使用 `$bedding-video-style`。工作流包含配音停顿编辑与词组映射、分轨和混音核验、按起声编排镜头，以及成片音画检查。见[床品制作流程](docs/rhythm-workflow.md)和[技能说明](skills/bedding-video-style/SKILL.md)。
+
 - `auto_video/`：可安装命令行、素材检查、粗剪和已审渲染。
 - `examples/`：不含客户信息的计划模板。
 - `skills/footage-feed-video/`：可复用 SKILL.md。

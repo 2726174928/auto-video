@@ -1,0 +1,26 @@
+{
+  "project": "output/product/brief",
+  "tts_directory": "output/product/brief/work/tts",
+  "output_directory": "试听01",
+  "name": "mix",
+  "lead_seconds": 0.12,
+  "pause_insertions": [],
+  "pause_trims": [],
+  "protected_speech": [],
+  "phrase_method": "原始配音时间，按批准文案归组，起止点仍待回听",
+  "source_phrases": [
+    {"text": "铺开看看", "start": 0.16, "end": 1.45, "verification": "estimated"},
+    {"text": "光一过", "start": 1.72, "end": 2.61, "verification": "estimated"}
+  ],
+  "duration_seconds": 18,
+  "voice_lufs": -16,
+  "mix_lufs": -16,
+  "music": {
+    "source": "input/music/licensed.mp3",
+    "source_sha256": "replace-with-licensed-song-sha256",
+    "source_in": 0,
+    "lufs": -25,
+    "fade_in": 0.2,
+    "fade_out": 1.5
+  }
+}

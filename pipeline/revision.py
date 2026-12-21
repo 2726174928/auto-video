@@ -63,8 +63,12 @@ def revise_audio(source_project, audio, destination, master_video=None):
             # Voice timing is no longer known for an arbitrary replacement mix.
             plan['previous_voice_events']=plan.pop('voice_events',[])
             plan['voice_events']=[]
-            for name in ('voice_processing','music','editorial_contract','approved_audio'):
+            for name in ('voice_processing','music','editorial_contract','approved_audio','rhythm'):
                 if name in plan:plan['previous_'+name]=plan.pop(name)
+            for shot in plan['shots']:
+                for name in ('direction', 'voice_anchor'):
+                    if name in shot:
+                        shot['previous_'+name] = shot.pop(name)
             plan['audio_revision']={'source_project':str(source_project),'source_media_sha256':sha256(master),
                                     'mixed_audio_sha256':sha256(audio),'voice_timing_status':'needs_realignment'}
             write_json(destination/'plan.json',plan)

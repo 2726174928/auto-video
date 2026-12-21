@@ -1,0 +1,12 @@
+{
+  "title": "本款声音对照",
+  "candidates": [
+    {"label": "配音甲", "report": "verification/listen-a.json", "report_sha256": "replace-a", "mix": "audio/mix-a.mp3", "dry": "audio/dry-a.mp3"},
+    {"label": "配音乙", "report": "verification/listen-b.json", "report_sha256": "replace-b", "mix": "audio/mix-b.mp3", "dry": "audio/dry-b.mp3"}
+  ],
+  "cues": [
+    {"title": "开场", "ranges": [[0, 1], [0, 1]], "note": "起声清楚吗，是否愿意继续听？"},
+    {"title": "受光与纹样", "ranges": [[1, 3], [1, 3]], "note": "两个词组的轻重有分别吗，音乐会不会遮字？"},
+    {"title": "收尾", "ranges": [[3, 4], [3, 4]], "note": "尾字与旋律是否自然结束？", "through_tail": true}
+  ]
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>声音对照试听</title>
+<style>
+:root{color-scheme:light;--ink:#213c3a;--muted:#526965;--accent:#226052;--line:#d5ddd5;--paper:#fbfaf5;--light:#e3eee6}
+*{box-sizing:border-box}
+body{margin:0;background:#eeefe9;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:clamp(16px,4vw,44px)}
+header,footer,.line,.controls,.modes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+small,.hint,footer,time{font-size:13px;color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font:600 clamp(25px,4vw,37px)/1.4 "Songti SC","SimSun",serif;margin:5px 0}
+h2{font-size:17px}
+.status{font-size:13px;border:1px solid #a7bbb1;padding:5px 12px;border-radius:20px}
+.panel{margin:20px 0 16px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,3.4vw,28px)}
+button{background:transparent;font:inherit;color:var(--ink);border:1px solid var(--line);padding:10px 15px;cursor:pointer;border-radius:12px;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid #b57a32;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0}
+.voice{text-align:left;font-size:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.voice span:first-child{font-size:13px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;width:27px;height:27px}
+.voice small{display:block;flex-basis:100%;color:inherit;font-size:13px;opacity:.95}
+.modes{gap:3px;background:#e9ede7;border-radius:10px;padding:3px}
+.modes button{padding:6px 12px;border:0;font-size:14px;border-radius:8px}
+#progress{width:100%;accent-color:var(--accent);margin:13px 0 0;cursor:pointer}
+time{font-variant-numeric:tabular-nums}
+.controls{margin:15px 0 10px;gap:9px}
+.controls button{flex:1;min-height:46px;font-weight:600}
+#cueTitle{font-weight:600;font-size:18px}
+#note{color:var(--muted);font-size:14px;margin-top:4px}
+#notice{font-size:13px;margin-top:10px;color:#8a3e25}
+.cues{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 16px}
+.cue{text-align:left;background:var(--paper);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:13px 15px}
+.cue[aria-pressed=true]{color:var(--ink);border-color:var(--accent);background:var(--light);box-shadow:inset 3px 0 0 var(--accent)}
+.cue .num{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:1/3}
+.cue b{font-size:15px}
+.cue small{grid-column:2}
+details{margin:16px 0 18px;font-size:14px;overflow-wrap:anywhere}
+summary{cursor:pointer}
+details div{margin:8px 0;line-height:1.7}
+footer{border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:575px){.cues{grid-template-columns:1fr}.panel{margin-top:14px}.voice{padding:9px;gap:7px}.voice small{font-size:11.8px}.controls button{padding:8px 4px;font-size:14px}.controls{gap:6px}.cue{padding:10px 12px}.modes button{font-size:13px}.line{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>床品实拍　/　声音对照</small><h1 id="title"></h1></div><span class="status">待确认</span></header>
+<section class="panel" aria-label="试听播放器">
+<div class="line"><h2 id="modeLabel">选择声音</h2><div class="modes" role="group" aria-label="音轨"><button id="mix">混音</button><button id="dry">纯配音</button></div></div>
+<div class="voices"><button id="a" class="voice"></button><button id="b" class="voice"></button></div>
+<div class="line"><span id="cueTitle"></span><time id="timer"></time></div>
+<p id="note"></p>
+<input id="progress" aria-label="当前片段播放位置" type="range" min="0" max="1" value="0" step="0.001">
+<div class="controls"><button id="play" class="primary">播放</button><button id="again">重听</button><button id="both">A → B 连听</button></div>
+<div class="hint" id="now" role="status"></div><p id="notice" role="alert"></p>
+</section>
+<div class="line"><h2>按文意对照</h2><small>点击即听 · 每版按各自起声定位</small></div>
+<div id="cues" class="cues"></div>
+<p class="hint">片段两端留有少量上下文。词组时码是定位估计，请以连续听感判断咬字、停连和收尾。</p>
+<details><summary>查看文件核验与回听提示</summary><div id="proof"></div></details>
+<footer><span>仅本地播放 · 不上传 · 不写入项目确认</span><span>完整试听后再决定</span></footer>
+</main>
+<script id="data" type="application/json">__AUDITION_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const put=(id,txt)=>{el(id).textContent=txt};
+const sec=t=>Number(t).toFixed(2);
+const tracks=data.candidates.map(c=>Object.fromEntries(["mix","dry"].map(k=>{
+ const audio=new Audio();audio.preload="auto";audio.src=c.audio[k];return [k,audio];
+})));
+let voice=0,kind="mix",cue=0,position=0,playing=false,queue=false,serial=0,frame=0;
+const player=()=>tracks[voice][kind], bounds=()=>data.cues[cue].windows[voice];
+const tag=i=>(i?"B":"A")+" · "+data.candidates[i].name;
+const press=(node,value)=>node.setAttribute("aria-pressed",String(value));
+const add=(p,tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;p.appendChild(n);return n};
+document.title=data.title+" · 声音对照";
+put("title",data.title);
+put("modeLabel",data.same_music?"同伴奏对照":"两版声音对照");
+data.candidates.forEach((x,i)=>{
+ const btn=el(i?"b":"a");
+ add(btn,"span",i?"B":"A");add(btn,"b",x.name);add(btn,"small","");
+ btn.onclick=()=>{start(i,kind,cue,0,true,false)};
+ const block=add(el("proof"),"div",tag(i)+" · 混音和纯配音均通过分轨核验");
+ if(x.tail!=null)add(block,"p","末次活跃人声之后约 "+sec(x.tail)+" 秒，按低电平估计。");
+ for(const r of x.review)add(block,"p",sec(r[0])+"–"+sec(r[1])+" 秒　"+r[2]);
+ add(block,"p","混音 SHA256　"+x.hashes.mix);
+ add(block,"p","纯配音 SHA256　"+x.hashes.dry);
+});
+data.cues.forEach((c,i)=>{
+ const b=add(el("cues"),"button","");b.className="cue";
+ add(b,"span",String(i).padStart(2,"0")).className="num";add(b,"b",c.title);
+ add(b,"small",c.text||"听起势、转折和尾音");
+ b.onclick=()=>start(voice,kind,i,0,true,false);
+});
+function updateTime(){
+ const [a,b]=bounds();el("progress").value=String(position);
+ put("timer",sec(a+(b-a)*position)+" / "+sec(b)+" 秒");
+}
+function draw(){
+ const c=data.cues[cue];put("cueTitle",c.title);put("note",c.note);
+ ["a","b"].forEach((id,i)=>{
+   const btn=el(id),[a,b]=c.windows[i];press(btn,voice===i);
+   btn.querySelector("small").textContent=sec(a)+" – "+sec(b)+" 秒";
+ });
+ Array.from(el("cues").children).forEach((b,i)=>press(b,i===cue));
+ ["mix","dry"].forEach(k=>press(el(k),k===kind));
+ put("play",playing?"暂停":(position>0&&position<1?"继续播放":"播放"));
+ put("now",tag(voice)+"　"+(kind==="dry"?"纯配音":"混音")+(queue?(voice===0?"　播放完将切换到 B":"　连听第二版"):""));
+ updateTime();
+}
+function stop(){
+ ++serial;cancelAnimationFrame(frame);player().pause();player().onended=null;playing=queue=false;
+}
+function finish(id){
+ if(id!==serial)return;
+ const next=queue&&voice===0;stop();position=1;draw();
+ if(next)start(1,kind,cue,0,true,true);
+}
+async function start(v,k,c,p,go,pair){
+ stop();voice=v;kind=k;cue=c;position=p;queue=pair;playing=go;put("notice","");draw();
+ const id=serial,audio=player(),[a,b]=bounds();
+ try{
+   if(audio.readyState<1)await new Promise((resolve,reject)=>{
+     if(audio.error){reject(audio.error);return}
+     audio.addEventListener("loadedmetadata",resolve,{once:true});
+     audio.addEventListener("error",reject,{once:true});
+   });
+   if(id!==serial)return;
+   audio.currentTime=a+p*(b-a);
+   if(!go)return;
+   audio.onended=()=>finish(id);
+   await audio.play();
+   function tick(){
+     if(id!==serial)return;
+     if(audio.currentTime>=b-.006||audio.ended){finish(id);return}
+     position=Math.max(0,Math.min(1,(audio.currentTime-a)/(b-a)));updateTime();
+     frame=requestAnimationFrame(tick);
+   }
+   tick();
+ }catch(e){if(id===serial){stop();draw();put("notice","当前播放器无法播放。请在支持 MP3 的本地浏览器打开。")}}
+}
+["mix","dry"].forEach(k=>el(k).onclick=()=>start(voice,k,cue,position>=1?0:position,playing,false));
+el("play").onclick=()=>{if(playing){stop();draw()}else start(voice,kind,cue,position>=1?0:position,true,false)};
+el("again").onclick=()=>start(voice,kind,cue,0,true,false);
+el("both").onclick=()=>start(0,kind,cue,0,true,true);
+el("progress").oninput=e=>start(voice,kind,cue,Number(e.target.value),playing,false);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){stop();draw()}});
+draw();
+</script>
+</body></html>

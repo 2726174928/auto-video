@@ -126,20 +126,31 @@ def _prepare(config, project, final_project, cache, timing):
     with wave.open(str(raw),'rb') as wav:
         rate=wav.getframerate();assert wav.getnchannels()==1 and wav.getsampwidth()==2
         data=np.frombuffer(wav.readframes(wav.getnframes()),dtype='<i2').copy()
-    trim=config['voice_trim_head'];last=round(trim*rate);pieces=[];edits=[]
+    from .audio_edit import edit_samples, map_interval, number
+    trim=number(config['voice_trim_head'])
+    head=round(trim*rate)
+    if trim < 0 or head >= len(data):
+        raise ValueError('Invalid voice trim')
+    edits, insertions = [], []
     for e in config['pause_edits']:
-        a,b=e['silence'];cut=round((a+b)/2*rate);extra=max(0,round((e['target']-(b-a))*rate))
-        pieces += [data[last:cut],np.zeros(extra,dtype='<i2')];last=cut
+        a,b=map(number,e['silence'])
+        if not trim <= a < b <= len(data)/rate or number(e['target']) < 0:
+            raise ValueError('Invalid pause window')
+        cut=round((a+b)/2*rate);extra=max(0,round((e['target']-(b-a))*rate))
+        insertions.append({'source_seconds': (cut-head)/rate, 'extra_seconds': extra/rate})
         edits.append({'at':cut/rate,'inserted_seconds':extra/rate,'silence':[a,b],'target':e['target']})
-    pieces.append(data[last:]);data=np.concatenate(pieces)
-    if len(data)>round(total*rate):raise ValueError('Voice exceeds timeline')
-    data=np.pad(data,(0,round(total*rate)-len(data)))
+    def relative(t):
+        return (round(number(t)*rate)-head)/rate
+    protected = [[relative(a),relative(b)] for a,b in config.get('protected_speech', [])]
+    data, mapping = edit_samples(data[head:],rate,duration=total,insertions=insertions,protected=protected)
     placed=project/'work/voice-with-pauses.wav'
     with wave.open(str(placed),'wb') as wav:
         wav.setnchannels(1);wav.setsampwidth(2);wav.setframerate(rate);wav.writeframes(data.tobytes())
-    def mapped(t):return t-trim+sum(e['inserted_seconds'] for e in edits if t>e['at'])
-    events=[{'text':e['text'],'at':mapped(e['start']),'end':mapped(e['end']),
-             'source':'ASR plus measured quiet boundaries; approximate'} for e in config['voice_sentences']]
+    events = []
+    for e in config['voice_sentences']:
+        start, end = map_interval(relative(e['start']), relative(e['end']), mapping)
+        events.append({'text':e['text'],'at':start,'end':end,
+                       'source':'ASR plus measured quiet boundaries; approximate'})
     voice=assets/'旁白.wav'
     with timing.stage('voice_normalise'):
         cache.run('normalise',[placed,executable('ffmpeg')],{'target':-16,'peak':-3,'version':1},
@@ -185,10 +196,15 @@ def _prepare(config, project, final_project, cache, timing):
         run([ff,'-y','-v','error','-i',source,'-c:a','pcm_s16le',mix])
         for key,target in [('voice_stem',voice),('music_stem',music)]:
             if approved.get(key):shutil.copy2(approved[key],target)
+        if config.get('rhythm') or (approved.get('voice_stem') and approved.get('music_stem')):
+            from .mixcheck import verify_mix
+            check = verify_mix(voice, music, assets/locked_name, duration=total,
+                               expected_hashes={'mix': approved['sha256']})
+            write(pre/'混音校验.json', check)
         shutil.copy2(voice,pre/'纯配音.wav')
         shutil.copy2(music,pre/'独立伴奏_本片取段.wav')
         run([ff,'-y','-v','error','-i',voice,'-c:a','libmp3lame','-b:a','192k',pre/'纯配音试听.mp3'])
-    plan={'name':final_project.name,'product':config.get('product','花仙子'),'duration':total,'width':config['width'],'height':config['height'],
+    plan={'name':final_project.name,'product':config.get('product'),'duration':total,'width':config['width'],'height':config['height'],
           'fps':config['fps'],'original_audio':'discarded','subtitles':False,'cards':False,
           'original_text':config['text'],'sent_text':config['text'],'shots':shots,'voice_events':events,
           'audio_tracks':[{'src':'assets/旁白.wav','volume':.7071067811865476},{'src':'assets/伴奏.wav','volume':.7071067811865476}],
@@ -197,6 +213,8 @@ def _prepare(config, project, final_project, cache, timing):
           'music':{**config['music'],'sha256':cache.identity(music_source)['sha256']},'evidence_font':config['evidence_font'],
           'g3_full_av':'待用户完整连续视听'}
     plan['voice_processing']['new_synthesis']=config.get('new_synthesis',True)
+    if config.get('rhythm'):
+        plan['rhythm']=config['rhythm']
     if config.get('editorial_contract'):
         plan['editorial_contract']=config['editorial_contract']
         from .editorial import evaluate
@@ -225,6 +243,9 @@ def _prepare(config, project, final_project, cache, timing):
 
 def prepare(config_file, cache_root=None):
     config=read_json(config_file)
+    if config.get('arrangement'):
+        from .direction import compile_selection
+        config=compile_selection(config)
     project=Path(config['project']).resolve();project.mkdir(parents=True,exist_ok=True)
     timing=Timings(project/'performance','prepare');cache=LocalCache(cache_root)
     manifest_file=project/'preparation-manifest.json'
@@ -243,7 +264,8 @@ def prepare(config_file, cache_root=None):
             deps=[Path(config['voice_raw']),Path(config['music']['source']),Path(config['evidence_font']),
                   executable('ffmpeg'),executable('ffprobe'),Path(__file__),
                   Path(__file__).with_name('media.py'),Path(__file__).with_name('timeline.py'),
-                  Path(__file__).with_name('cache.py')]
+                  Path(__file__).with_name('cache.py'),Path(__file__).with_name('audio_edit.py'),
+                  Path(__file__).with_name('mixcheck.py')]
             if config.get('editorial_contract'):
                 contract=config['editorial_contract']
                 contract_path=safe_media_path(project,contract['path'])
